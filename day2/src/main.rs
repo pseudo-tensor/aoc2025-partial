@@ -42,6 +42,17 @@ fn part2(input: [&str; 35]) -> u64
         for i in s1..=s2
         {
             let si = i.to_string();
+            // the lion does not concern himself with sub-optimal asymptotic complexity
+            for j in 0..si.len()/2
+            {
+                let pattern = &si[0..j+1];
+                let temp = si.replace(pattern, "");
+                if temp == ""
+                {
+                    output += i;
+                    break;
+                }
+            }
         }
     }
     return output;
